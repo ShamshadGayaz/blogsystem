@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Blog System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3a1;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: var(--border-radius);
+            padding: 8px 15px;
+            width: 300px;
+        }
+        
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-container button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        /* Blog Posts Area */
+        .blog-posts {
+            flex: 3;
+        }
+        
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .post-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .post-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .post-content {
+            padding: 20px;
+        }
+        
+        .post-category {
+            display: inline-block;
+            background-color: var(--light-gray);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .post-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .post-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .post-title a:hover {
+            color: var(--primary-color);
+        }
+        
+        .post-excerpt {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background-color: #eef7ff;
+            color: var(--secondary-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .sidebar-widget {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .widget-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .categories-list, .tags-list {
+            list-style: none;
+        }
+        
+        .categories-list li, .tags-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .categories-list li:last-child, .tags-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .categories-list a, .tags-list a {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categories-list a:hover, .tags-list a:hover {
+            color: var(--primary-color);
+        }
+        
+        .tag-count, .category-count {
+            background-color: var(--light-gray);
+            color: var(--gray-color);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .recent-posts-list {
+            list-style: none;
+        }
+        
+        .recent-post {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .recent-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .recent-post-img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        
+        .recent-post-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .recent-post-content a {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .recent-post-content a:hover {
+            color: var(--primary-color);
+        }
+        
+        .recent-post-date {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+        
+        /* Single Post View */
+        .single-post-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .single-post-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 20px;
+        }
+        
+        .single-post-title {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .single-post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .single-post-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+        
+        .post-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .post-body h2 {
+            color: var(--secondary-color);
+            margin: 30px 0 15px;
+        }
+        
+        .post-body p {
+            margin-bottom: 20px;
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .comments-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+        }
+        
+        .comment-form {
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-submit {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-submit:hover {
+            background-color: #3daa8a;
+        }
+        
+        .comment {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            background-color: #fafafa;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+        
+        .comment:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .comment-date {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .comment-body {
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .no-comments {
+            text-align: center;
+            color: var(--gray-color);
+            padding: 30px;
+            font-style: italic;
+        }
+        
+        /* Back to Blog Link */
+        .back-to-blog {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .back-to-blog:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination a, .pagination span {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: var(--border-radius);
+            background-color: white;
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .pagination a:hover, .pagination a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #495057;
+            color: #b0b7c3;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-container {
+                width: 100%;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .single-post-container, .comments-section {
+                padding: 25px;
+            }
+            
+            .single-post-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-blog"></i>
+                <span>StaticBlog</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="blog">Blog</a></li>
+                    <li><a href="#" data-page="categories">Categories</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search posts...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <div class="container">
+        <!-- Blog Posts List (Home View) -->
+        <section id="homeView" class="main-content">
+            <div class="blog-posts">
+                <h1 class="widget-title">Latest Blog Posts</h1>
+                <div class="posts-container" id="postsContainer">
+                    <!-- Posts will be dynamically inserted here -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Categories Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Categories</h3>
+                    <ul class="categories-list" id="categoriesList">
+                        <!-- Categories will be dynamically inserted here -->
+                    </ul>
+                </div>
+                
+                <!-- Tags Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Popular Tags</h3>
+                    <div class="tags-list" id="tagsList">
+                        <!-- Tags will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Recent Posts Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Recent Posts</h3>
+                    <ul class="recent-posts-list" id="recentPostsList">
+                        <!-- Recent posts will be dynamically inserted here -->
+                    </ul>
+                </div>
+            </aside>
+        </section>
+        
+        <!-- Single Post View (Hidden by default) -->
+        <section id="singlePostView" class="hidden">
+            <a href="#" id="backToBlog" class="back-to-blog">
+                <i class="fas fa-arrow-left"></i> Back to Blog
+            </a>
+            
+            <div class="single-post-container">
+                <div class="single-post-header">
+                    <span class="post-category" id="singlePostCategory"></span>
+                    <h1 class="single-post-title" id="singlePostTitle"></h1>
+                    <div class="single-post-meta">
+                        <span id="singlePostAuthor"></span>
+                        <span id="singlePostDate"></span>
+                    </div>
+                </div>
+                
+                <img id="singlePostImage" src="" alt="" class="single-post-image">
+                
+                <div class="post-body" id="singlePostContent">
+                    <!-- Post content will be dynamically inserted here -->
+                </div>
+                
+                <div class="post-tags" id="singlePostTags">
+                    <!-- Tags will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h2 class="comments-title">Comments</h2>
+                
+                <!-- Comment Form -->
+                <form class="comment-form" id="commentForm">
+                    <div class="form-group">
+                        <label for="commentName">Name *</label>
+                        <input type="text" id="commentName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="commentEmail">Email (optional)</label>
+                        <input type="email" id="commentEmail" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="commentText">Comment *</label>
+                        <textarea id="commentText" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">Post Comment</button>
+                </form>
+                
+                <!-- Comments List -->
+                <div id="commentsList">
+                    <!-- Comments will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Page (Hidden by default) -->
+        <section id="aboutView" class="hidden single-post-container">
+            <h1 class="single-post-title">About This Blog</h1>
+            <div class="post-body">
+                <p>Welcome to StaticBlog, a fully functional static blog system built with HTML, CSS, and JavaScript. This blog demonstrates how to create a complete blogging platform without any server-side code.</p>
+                
+                <h2>Features</h2>
+                <ul>
+                    <li>Blog post listing with pagination</li>
+                    <li>Single post view with full content</li>
+                    <li>Search functionality to find posts</li>
+                    <li>Filter by categories and tags</li>
+                    <li>JavaScript-based comment system</li>
+                    <li>Responsive design for all devices</li>
+                </ul>
+                
+                <p>All blog data is stored in JavaScript arrays, and comments are saved to the browser's local storage. This makes it a perfect solution for static site hosting platforms like GitHub Pages or Netlify.</p>
+                
+                <h2>How It Works</h2>
+                <p>The blog uses vanilla JavaScript to handle routing between views, filter posts by category or tag, and manage the comment system. The interface updates dynamically without page reloads.</p>
+                
+                <p>Feel free to explore the blog posts, try out the search and filtering features, and leave comments on any post you find interesting!</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3 class="footer-title">StaticBlog</h3>
+                <p>A fully functional static blog system built with HTML, CSS, and JavaScript. No backend required!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="blog">All Posts</a></li>
+                    <li><a href="#" data-page="categories">Categories</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 StaticBlog. All rights reserved. | Built with HTML, CSS & JavaScript</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Blog Data - In a real application, this could come from an API or JSON file
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Getting Started with JavaScript",
+                excerpt: "Learn the fundamentals of JavaScript programming language and start building interactive web applications.",
+                content: `<p>JavaScript is one of the most popular programming languages in the world, and for good reason. It's the language of the web, allowing developers to create interactive and dynamic websites.</p>
+                
+                <h2>Why Learn JavaScript?</h2>
+                <p>JavaScript is essential for web development. While HTML provides the structure and CSS provides the styling, JavaScript brings websites to life with interactivity and functionality.</p>
+                
+                <p>Here are some key reasons to learn JavaScript:</p>
+                <ul>
+                    <li>It runs in all web browsers without any plugins</li>
+                    <li>It has a huge ecosystem of libraries and frameworks</li>
+                    <li>It can be used for both front-end and back-end development</li>
+                    <li>It's constantly evolving with new features</li>
+                </ul>
+                
+                <h2>Basic JavaScript Concepts</h2>
+                <p>To get started with JavaScript, you should understand these fundamental concepts:</p>
+                
+                <h3>Variables</h3>
+                <p>Variables are containers for storing data values. In modern JavaScript, you can declare variables using <code>let</code>, <code>const</code>, or <code>var</code>.</p>
+                
+                <h3>Functions</h3>
+                <p>Functions are reusable blocks of code that perform a specific task. They help organize code and avoid repetition.</p>
+                
+                <h3>DOM Manipulation</h3>
+                <p>The Document Object Model (DOM) is a programming interface for HTML documents. JavaScript can manipulate the DOM to change content, structure, and styling of web pages.</p>
+                
+                <p>JavaScript is a versatile language that continues to evolve. Whether you're interested in front-end frameworks like React, back-end development with Node.js, or mobile app development, JavaScript is a valuable skill to have.</p>`,
+                author: "Alex Johnson",
+                date: "October 15, 2023",
+                category: "Programming",
+                tags: ["JavaScript", "Web Development", "Beginner"],
+                image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                title: "CSS Grid vs Flexbox: When to Use Each",
+                excerpt: "Understanding the differences between CSS Grid and Flexbox and when to use each layout system.",
+                content: `<p>CSS Grid and Flexbox are two powerful layout systems in CSS that solve different problems. While they can sometimes be used interchangeably, each has its strengths and ideal use cases.</p>
+                
+                <h2>CSS Grid: Two-Dimensional Layouts</h2>
+                <p>CSS Grid is designed for two-dimensional layouts - both rows and columns. It's perfect for overall page layouts and complex grid-based designs.</p>
+                
+                <p>Key features of CSS Grid:</p>
+                <ul>
+                    <li>Creates two-dimensional layouts (rows and columns simultaneously)</li>
+                    <li>Explicit control over both rows and columns</li>
+                    <li>Grid items can be placed in any cell, with overlap if desired</li>
+                    <li>Ideal for overall page layouts</li>
+                </ul>
+                
+                <h2>Flexbox: One-Dimensional Layouts</h2>
+                <p>Flexbox is designed for one-dimensional layouts - either a row OR a column. It's perfect for distributing space along a single axis.</p>
+                
+                <p>Key features of Flexbox:</p>
+                <ul>
+                    <li>Creates one-dimensional layouts (either rows OR columns)</li>
+                    <li>Distributes space along a single axis</li>
+                    <li>Excellent for aligning items within a container</li>
+                    <li>Ideal for navigation bars, card layouts, and form controls</li>
+                </ul>
+                
+                <h2>When to Use Each</h2>
+                <p>As a general rule:</p>
+                <ul>
+                    <li>Use <strong>CSS Grid</strong> for overall page layouts and complex two-dimensional designs</li>
+                    <li>Use <strong>Flexbox</strong> for aligning items within a component or distributing space along a single axis</li>
+                </ul>
+                
+                <p>Many modern layouts use both: Grid for the overall page structure and Flexbox for the components within the grid cells.</p>
+                
+                <p>Both CSS Grid and Flexbox are essential tools for modern web developers. Understanding when to use each will help you create more efficient and maintainable layouts.</p>`,
+                author: "Maria Chen",
+                date: "October 10, 2023",
+                category: "Web Design",
+                tags: ["CSS", "Flexbox", "Grid", "Layout"],
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                title: "Introduction to Responsive Web Design",
+                excerpt: "Learn how to create websites that look great on all devices with responsive web design techniques.",
+                content: `<p>Responsive web design is an approach to web design that makes web pages render well on a variety of devices and window or screen sizes. With the proliferation of mobile devices, responsive design has become essential for modern websites.</p>
+                
+                <h2>The Core Principles of Responsive Design</h2>
+                <p>Responsive web design is built on three core technical principles:</p>
+                
+                <h3>1. Fluid Grids</h3>
+                <p>Instead of designing with fixed-width pixels, fluid grids use percentages for widths. This allows elements to resize proportionally based on the screen size.</p>
+                
+                <h3>2. Flexible Images</h3>
+                <p>Images should also be flexible, scaling within their containing elements. The CSS rule <code>max-width: 100%</code> ensures images never exceed their container's width.</p>
+                
+                <h3>3. Media Queries</h3>
+                <p>Media queries allow you to apply different CSS rules based on device characteristics, most commonly the viewport width. This is how you create breakpoints for different screen sizes.</p>
+                
+                <h2>Mobile-First Approach</h2>
+                <p>A mobile-first approach means designing for the smallest screen first, then progressively enhancing the design for larger screens. This approach has several benefits:</p>
+                <ul>
+                    <li>Forces you to prioritize the most important content</li>
+                    <li>Results in better performance on mobile devices</li>
+                    <li>Creates a solid foundation that scales up elegantly</li>
+                </ul>
+                
+                <h2>Common Breakpoints</h2>
+                <p>While there are no standard breakpoints, these are commonly used:</p>
+                <ul>
+                    <li>Mobile: 0px - 767px</li>
+                    <li>Tablet: 768px - 1023px</li>
+                    <li>Desktop: 1024px and above</li>
+                </ul>
+                
+                <p>However, it's often better to create breakpoints based on your content rather than specific devices, as new devices with different screen sizes are constantly being released.</p>
+                
+                <p>Responsive web design is no longer optional - it's a fundamental requirement for any modern website. By following these principles, you can ensure your website provides an excellent experience on any device.</p>`,
+                author: "David Wilson",
+                date: "October 5, 2023",
+                category: "Web Design",
+                tags: ["Responsive Design", "Mobile First", "CSS", "Web Development"],
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                title: "Understanding REST APIs",
+                excerpt: "A comprehensive guide to REST APIs, how they work, and how to consume them in your applications.",
+                content: `<p>REST (Representational State Transfer) is an architectural style for designing networked applications. REST APIs have become the standard for web services due to their simplicity and scalability.</p>
+                
+                <h2>What is REST?</h2>
+                <p>REST is not a protocol or standard, but an architectural style with a set of constraints. When applied to web services, these constraints create RESTful APIs.</p>
+                
+                <p>The key constraints of REST include:</p>
+                <ul>
+                    <li>Client-Server Architecture</li>
+                    <li>Statelessness</li>
+                    <li>Cacheability</li>
+                    <li>Uniform Interface</li>
+                    <li>Layered System</li>
+                </ul>
+                
+                <h2>REST API Fundamentals</h2>
+                <p>REST APIs use standard HTTP methods to perform operations on resources:</p>
+                
+                <h3>HTTP Methods</h3>
+                <ul>
+                    <li><strong>GET</strong>: Retrieve a resource or collection of resources</li>
+                    <li><strong>POST</strong>: Create a new resource</li>
+                    <li><strong>PUT</strong>: Update an existing resource (full update)</li>
+                    <li><strong>PATCH</strong>: Partially update an existing resource</li>
+                    <li><strong>DELETE</strong>: Remove a resource</li>
+                </ul>
+                
+                <h2>REST API Best Practices</h2>
+                <p>When designing or consuming REST APIs, follow these best practices:</p>
+                
+                <h3>Use Nouns for Resources</h3>
+                <p>Resources should be named with nouns, not verbs. For example, use <code>/users</code> instead of <code>/getUsers</code>.</p>
+                
+                <h3>Use Plural Resource Names</h3>
+                <p>Use plural nouns for resource collections: <code>/users</code>, <code>/products</code>, <code>/orders</code>.</p>
+                
+                <h3>Use HTTP Status Codes Correctly</h3>
+                <p>Return appropriate HTTP status codes:
+                <ul>
+                    <li>200 OK for successful GET requests</li>
+                    <li>201 Created for successful POST requests</li>
+                    <li>204 No Content for successful DELETE requests</li>
+                    <li>400 Bad Request for client errors</li>
+                    <li>404 Not Found for missing resources</li>
+                    <li>500 Internal Server Error for server errors</li>
+                </ul>
+                </p>
+                
+                <h3>Version Your API</h3>
+                <p>Include the API version in the URL (e.g., <code>/api/v1/users</code>) or in the request headers.</p>
+                
+                <p>REST APIs are fundamental to modern web development. Understanding how they work will help you build better applications and integrate with external services.</p>`,
+                author: "Sarah Miller",
+                date: "September 28, 2023",
+                category: "Backend",
+                tags: ["API", "REST", "Backend", "Web Services"],
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                title: "Building a Static Site with JAMstack",
+                excerpt: "Learn about JAMstack architecture and how to build fast, secure, and scalable static websites.",
+                content: `<p>JAMstack is a modern web development architecture based on client-side JavaScript, reusable APIs, and prebuilt Markup. It represents a shift from traditional server-side rendering to static site generation with dynamic functionality via APIs.</p>
+                
+                <h2>What is JAMstack?</h2>
+                <p>The term JAMstack stands for:</p>
+                <ul>
+                    <li><strong>J</strong>avaScript: Dynamic functionalities are handled by JavaScript, running entirely on the client</li>
+                    <li><strong>A</strong>PIs: All server-side processes are abstracted into reusable APIs accessed over HTTP</li>
+                    <li><strong>M</strong>arkup: Templated markup should be prebuilt at deploy time, usually using a static site generator</li>
+                </ul>
+                
+                <h2>Benefits of JAMstack</h2>
+                <p>JAMstack offers several advantages over traditional architectures:</p>
+                
+                <h3>Performance</h3>
+                <p>Since pages are pre-built and served as static files, they load incredibly fast. There's no need to wait for server-side processing or database queries.</p>
+                
+                <h3>Security</h3>
+                <p>With no direct connection to databases, dependencies, or sensitive information, the attack surface is significantly reduced.</p>
+                
+                <h3>Scalability</h3>
+                <p>Static files can be served via CDN (Content Delivery Network), making it easy to handle traffic spikes without server scaling issues.</p>
+                
+                <h3>Developer Experience</h3>
+                <p>Developers can focus on frontend development with modern tools and workflows, without managing servers or complex infrastructure.</p>
+                
+                <h2>JAMstack Workflow</h2>
+                <p>A typical JAMstack workflow involves:</p>
+                <ol>
+                    <li>Developing your site locally with a static site generator</li>
+                    <li>Connecting to a Git repository</li>
+                    <li>Using a build service to generate the static site</li>
+                    <li>Deploying to a CDN</li>
+                </ol>
+                
+                <h2>Popular JAMstack Tools</h2>
+                <p>Some popular tools in the JAMstack ecosystem include:</p>
+                <ul>
+                    <li><strong>Static Site Generators</strong>: Gatsby, Next.js, Hugo, Jekyll</li>
+                    <li><strong>Headless CMS</strong>: Contentful, Sanity, Strapi</li>
+                    <li><strong>Hosting/CDN</strong>: Netlify, Vercel, AWS Amplify</li>
+                    <li><strong>APIs</strong>: Auth0, Stripe, SendGrid</li>
+                </ul>
+                
+                <p>JAMstack represents the future of web development, offering performance, security, and scalability benefits that traditional architectures struggle to match. As the ecosystem continues to grow, it's becoming easier than ever to build complex applications using JAMstack principles.</p>`,
+                author: "James Peterson",
+                date: "September 20, 2023",
+                category: "Web Development",
+                tags: ["JAMstack", "Static Sites", "Web Development", "Performance"],
+                image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Comments data (initially empty, will be loaded from localStorage)
+        let comments = JSON.parse(localStorage.getItem('blogComments')) || {};
+
+        // Initialize comments for each post if not exists
+        blogPosts.forEach(post => {
+            if (!comments[post.id]) {
+                comments[post.id] = [];
+            }
+        });
+
+        // Save comments to localStorage
+        function saveComments() {
+            localStorage.setItem('blogComments', JSON.stringify(comments));
+        }
+
+        // DOM Elements
+        const homeView = document.getElementById('homeView');
+        const singlePostView = document.getElementById('singlePostView');
+        const aboutView = document.getElementById('aboutView');
+        const postsContainer = document.getElementById('postsContainer');
+        const pagination = document.getElementById('pagination');
+        const categoriesList = document.getElementById('categoriesList');
+        const tagsList = document.getElementById('tagsList');
+        const recentPostsList = document.getElementById('recentPostsList');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const backToBlog = document.getElementById('backToBlog');
+        const commentForm = document.getElementById('commentForm');
+        const commentsList = document.getElementById('commentsList');
+        
+        // Navigation links
+        const navLinks = document.querySelectorAll('nav a, .footer-links a');
+        
+        // Current state
+        let currentView = 'home';
+        let currentPage = 1;
+        const postsPerPage = 4;
+        let filteredPosts = [...blogPosts];
+        let currentFilter = null;
+        let currentFilterType = null;
+
+        // Initialize the blog
+        function initBlog() {
+            renderPosts();
+            renderCategories();
+            renderTags();
+            renderRecentPosts();
+            setupEventListeners();
+        }
+
+        // Render blog posts
+        function renderPosts() {
+            postsContainer.innerHTML = '';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * postsPerPage;
+            const endIndex = startIndex + postsPerPage;
+            const postsToShow = filteredPosts.slice(startIndex, endIndex);
+            
+            if (postsToShow.length === 0) {
+                postsContainer.innerHTML = `
+                    <div class="text-center" style="grid-column: 1 / -1; padding: 40px;">
+                        <h3>No posts found</h3>
+                        <p>Try a different search or filter</p>
+                        <button class="btn mt-20" id="clearFilters">Clear Filters</button>
+                    </div>
+                `;
+                
+                document.getElementById('clearFilters')?.addEventListener('click', () => {
+                    filteredPosts = [...blogPosts];
+                    currentFilter = null;
+                    currentFilterType = null;
+                    currentPage = 1;
+                    renderPosts();
+                    renderPagination();
+                });
+                
+                return;
+            }
+            
+            postsToShow.forEach(post => {
+                const postElement = document.createElement('article');
+                postElement.className = 'post-card';
+                postElement.innerHTML = `
+                    <img src="${post.image}" alt="${post.title}" class="post-image">
+                    <div class="post-content">
+                        <span class="post-category">${post.category}</span>
+                        <h2 class="post-title"><a href="#" data-post-id="${post.id}">${post.title}</a></h2>
+                        <p class="post-excerpt">${post.excerpt}</p>
+                        <div class="post-tags">
+                            ${post.tags.map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}
+                        </div>
+                        <div class="post-meta">
+                            <span>By ${post.author}</span>
+                            <span>${post.date}</span>
+                        </div>
+                    </div>
+                `;
+                
+                postsContainer.appendChild(postElement);
+            });
+            
+            // Add event listeners to post links and tags
+            document.querySelectorAll('.post-title a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const postId = parseInt(link.getAttribute('data-post-id'));
+                    showSinglePost(postId);
+                });
+            });
+            
+            document.querySelectorAll('.tag').forEach(tag => {
+                tag.addEventListener('click', (e) => {
+                    const tagName = e.target.getAttribute('data-tag');
+                    filterByTag(tagName);
+                });
+            });
+        }
+
+        // Render pagination
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (currentPage > 1) {
+                paginationHTML += `<a href="#" id="prevPage">Previous</a>`;
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<span class="active">${i}</span>`;
+                } else {
+                    paginationHTML += `<a href="#" class="page-link" data-page="${i}">${i}</a>`;
+                }
+            }
+            
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHTML += `<a href="#" id="nextPage">Next</a>`;
+            }
+            
+            pagination.innerHTML = paginationHTML;
+            
+            // Add event listeners
+            document.getElementById('prevPage')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                currentPage--;
+                renderPosts();
+                renderPagination();
+            });
+            
+            document.getElementById('nextPage')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                currentPage++;
+                renderPosts();
+                renderPagination();
+            });
+            
+            document.querySelectorAll('.page-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentPage = parseInt(link.getAttribute('data-page'));
+                    renderPosts();
+                    renderPagination();
+                });
+            });
+        }
+
+        // Render categories
+        function renderCategories() {
+            // Get unique categories and count posts
+            const categories = {};
+            blogPosts.forEach(post => {
+                if (categories[post.category]) {
+                    categories[post.category]++;
+                } else {
+                    categories[post.category] = 1;
+                }
+            });
+            
+            categoriesList.innerHTML = '';
+            
+            // Add "All Categories" option
+            const allItem = document.createElement('li');
+            allItem.innerHTML = `
+                <a href="#" data-category="all">
+                    All Categories
+                    <span class="category-count">${blogPosts.length}</span>
+                </a>
+            `;
+            categoriesList.appendChild(allItem);
+            
+            // Add each category
+            Object.keys(categories).forEach(category => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <a href="#" data-category="${category}">
+                        ${category}
+                        <span class="category-count">${categories[category]}</span>
+                    </a>
+                `;
+                categoriesList.appendChild(listItem);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('[data-category]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = link.getAttribute('data-category');
+                    
+                    if (category === 'all') {
+                        filteredPosts = [...blogPosts];
+                        currentFilter = null;
+                        currentFilterType = null;
+                    } else {
+                        filteredPosts = blogPosts.filter(post => post.category === category);
+                        currentFilter = category;
+                        currentFilterType = 'category';
+                    }
+                    
+                    currentPage = 1;
+                    renderPosts();
+                    renderPagination();
+                });
+            });
+        }
+
+        // Render tags
+        function renderTags() {
+            // Get all tags and count occurrences
+            const tags = {};
+            blogPosts.forEach(post => {
+                post.tags.forEach(tag => {
+                    if (tags[tag]) {
+                        tags[tag]++;
+                    } else {
+                        tags[tag] = 1;
+                    }
+                });
+            });
+            
+            // Sort tags by count (descending)
+            const sortedTags = Object.keys(tags).sort((a, b) => tags[b] - tags[a]);
+            
+            tagsList.innerHTML = '';
+            
+            sortedTags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.textContent = tag;
+                tagElement.setAttribute('data-tag', tag);
+                tagsList.appendChild(tagElement);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('#tagsList .tag').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const tagName = tag.getAttribute('data-tag');
+                    filterByTag(tagName);
+                });
+            });
+        }
+
+        // Filter by tag
+        function filterByTag(tagName) {
+            filteredPosts = blogPosts.filter(post => post.tags.includes(tagName));
+            currentFilter = tagName;
+            currentFilterType = 'tag';
+            currentPage = 1;
+            renderPosts();
+            renderPagination();
+        }
+
+        // Render recent posts
+        function renderRecentPosts() {
+            // Sort posts by date (newest first)
+            const recentPosts = [...blogPosts]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 3);
+            
+            recentPostsList.innerHTML = '';
+            
+            recentPosts.forEach(post => {
+                const listItem = document.createElement('li');
+                listItem.className = 'recent-post';
+                listItem.innerHTML = `
+                    <img src="${post.image}" alt="${post.title}" class="recent-post-img">
+                    <div class="recent-post-content">
+                        <h4><a href="#" data-post-id="${post.id}">${post.title}</a></h4>
+                        <div class="recent-post-date">${post.date}</div>
+                    </div>
+                `;
+                recentPostsList.appendChild(listItem);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('.recent-post-content a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const postId = parseInt(link.getAttribute('data-post-id'));
+                    showSinglePost(postId);
+                });
+            });
+        }
+
+        // Show single post
+        function showSinglePost(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            
+            if (!post) return;
+            
+            // Update single post view
+            document.getElementById('singlePostCategory').textContent = post.category;
+            document.getElementById('singlePostTitle').textContent = post.title;
+            document.getElementById('singlePostAuthor').textContent = `By ${post.author}`;
+            document.getElementById('singlePostDate').textContent = post.date;
+            document.getElementById('singlePostImage').src = post.image;
+            document.getElementById('singlePostImage').alt = post.title;
+            document.getElementById('singlePostContent').innerHTML = post.content;
+            
+            // Render tags
+            const tagsContainer = document.getElementById('singlePostTags');
+            tagsContainer.innerHTML = '';
+            post.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.textContent = tag;
+                tagElement.setAttribute('data-tag', tag);
+                tagsContainer.appendChild(tagElement);
+            });
+            
+            // Add event listeners to tags in single post
+            document.querySelectorAll('#singlePostTags .tag').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const tagName = tag.getAttribute('data-tag');
+                    filterByTag(tagName);
+                    showView('home');
+                });
+            });
+            
+            // Render comments for this post
+            renderComments(postId);
+            
+            // Switch to single post view
+            showView('singlePost');
+        }
+
+        // Render comments for a post
+        function renderComments(postId) {
+            const postComments = comments[postId] || [];
+            commentsList.innerHTML = '';
+            
+            if (postComments.length === 0) {
+                commentsList.innerHTML = '<p class="no-comments">No comments yet. Be the first to comment!</p>';
+                return;
+            }
+            
+            // Sort comments by date (newest first)
+            const sortedComments = [...postComments].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedComments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-author">${comment.name}</span>
+                        <span class="comment-date">${comment.date}</span>
+                    </div>
+                    <div class="comment-body">${comment.text}</div>
+                `;
+                commentsList.appendChild(commentElement);
+            });
+        }
+
+        // Switch between views
+        function showView(viewName) {
+            // Hide all views
+            homeView.classList.add('hidden');
+            singlePostView.classList.add('hidden');
+            aboutView.classList.add('hidden');
+            
+            // Update navigation active state
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected view
+            if (viewName === 'home' || viewName === 'blog' || viewName === 'categories') {
+                homeView.classList.remove('hidden');
+                document.querySelector('nav a[data-page="home"]').classList.add('active');
+                currentView = 'home';
+            } else if (viewName === 'singlePost') {
+                singlePostView.classList.remove('hidden');
+                currentView = 'singlePost';
+            } else if (viewName === 'about') {
+                aboutView.classList.remove('hidden');
+                document.querySelector('nav a[data-page="about"]').classList.add('active');
+                currentView = 'about';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    showView(page);
+                    
+                    // If going back to blog from single post, reset filter
+                    if (page === 'home' || page === 'blog') {
+                        filteredPosts = [...blogPosts];
+                        currentFilter = null;
+                        currentFilterType = null;
+                        currentPage = 1;
+                        renderPosts();
+                        renderPagination();
+                    }
+                });
+            });
+            
+            // Back to blog link
+            backToBlog.addEventListener('click', (e) => {
+                e.preventDefault();
+                showView('home');
+            });
+            
+            // Search functionality
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Comment form
+            commentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('commentName').value;
+                const email = document.getElementById('commentEmail').value;
+                const text = document.getElementById('commentText').value;
+                
+                // Get current post ID from the URL or state
+                // For simplicity, we'll get it from the single post title element
+                const postTitle = document.getElementById('singlePostTitle').textContent;
+                const post = blogPosts.find(p => p.title === postTitle);
+                
+                if (!post) return;
+                
+                // Create new comment
+                const newComment = {
+                    name,
+                    email,
+                    text,
+                    date: new Date().toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    })
+                };
+                
+                // Add comment to the post
+                comments[post.id].push(newComment);
+                saveComments();
+                
+                // Render comments
+                renderComments(post.id);
+                
+                // Reset form
+                commentForm.reset();
+                
+                // Show success message
+                alert('Comment posted successfully!');
+            });
+        }
+
+        // Perform search
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                filteredPosts = [...blogPosts];
+            } else {
+                filteredPosts = blogPosts.filter(post => 
+                    post.title.toLowerCase().includes(searchTerm) ||
+                    post.excerpt.toLowerCase().includes(searchTerm) ||
+                    post.content.toLowerCase().includes(searchTerm) ||
+                    post.tags.some(tag => tag.toLowerCase().includes(searchTerm)) ||
+                    post.category.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            currentPage = 1;
+            renderPosts();
+            renderPagination();
+            
+            // Switch to home view if not already there
+            if (currentView !== 'home') {
+                showView('home');
+            }
+        }
+
+        // Initialize the blog when page loads
+        document.addEventListener('DOMContentLoaded', initBlog);
+    </script>
+</body>
+</html>
